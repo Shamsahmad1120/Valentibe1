@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffbed1; /* Soft Pink Background */
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d62828;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #fff;
+        }
+
+        p {
+            color: #d62828;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Images */
+        .cute-img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 5px solid white;
+        }
+
+        /* NEW STYLE FOR THE DANCING CATS VIDEO */
+        .dance-video {
+            width: 100%;
+            max-width: 250px; /* Keeps it a nice size */
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 5px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-no {
+            background-color: #fff;
+            color: #ff4d6d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none; /* Hidden by default */
+            animation: fadeIn 1s;
+        }
+
+        .active {
+            display: block; /* Show active screen */
+        }
+
+        #screen3.active {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffbed1;
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        #screen3 h1 {
+            margin-bottom: 20px;
+        }
+
+        #screen3 .btn {
+            margin-bottom: 20px;
+        }
+
+        /* Gift Grid */
+        .gift-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .gift-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 100px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Modals (Popups) for Gifts */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #fff0f3;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border: 4px solid #ff4d6d;
+            position: relative;
+        }
+
+        .close-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        /* Specific Content Styles */
+        .letter-text {
+            text-align: left;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4em;
+            font-weight: 700;
+            line-height: 2.2;
+            color: #590d22;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 20px 20px 20px 30px;
+            border-radius: 10px;
+            border: 2px solid #d62828;
+            background-color: #fffbf8;
+            box-shadow: inset 0 0 10px rgba(214, 40, 40, 0.1);
+        }
+
+        .letter-text p {
+            margin: 0;
+            font-weight: 700;
+            color: #590d22;
+            display: inline;
+        }
+
+        .letter-text p:not(:last-child)::after {
+            content: '';
+            display: block;
+            height: 0;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px auto;
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        .memory-item {
+            width: 100%;
+            height: 180px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 3px solid #d62828;
+        }
+
+        .memory-item:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatAway {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="screen1" class="screen active">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExajFqY3E2NXk2eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear" class="cute-img">
+            <h1>Hey there, <br>Will you be my Valentine?</h1>
+            <button class="btn btn-yes" onclick="goToNextPage()">YES</button>
+            <button class="btn btn-no" onmouseover="moveButton(this)" onclick="moveButton(this)">NO THANK YOU</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>BEST DECISION EVER ❤️</h1>
+            
+            <video class="dance-video" autoplay loop muted playsinline>
+                <source src="WhatsApp Video 2026-02-02 at 6.08.39 PM.mp4" type="video/mp4">
+            </video>
+
+            <p>I made all these for you babe:</p>
+            
+            <div class="gift-grid">
+                <div class="gift-box" onclick="openModal('modal1')">
+                    <h2>🎁<br>Surprise 1</h2>
+                </div>
+                <div class="gift-box" onclick="openModal('modal2')">
+                    <h2>🌹<br>Surprise 2</h2>
+                </div>
+                <div class="gift-box" onclick="goToMemories()">
+                    <h2>📸<br>Surprise 3</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <h2>Words from my Heart 💌</h2>
+            <div class="letter-text">
+                <p>I was sitting here trying to find the perfect way to say this, but the truth is, no amount of words can really capture what these past five months have meant to me.</p>
+                <p>People always say that the beginning of a relationship is the "honeymoon phase," but with you, it feels like something much deeper than that. Over these last few months, you haven't just become my girlfriend; you've become my favorite part of every single day.</p>
+                <p>It's actually funny how perfect your name is. "Khushi." Happiness. You really are that for me. You are the reason I smile at my phone like an idiot when I get a text, and you're the calm I look for when my day gets chaotic. You have this incredible way of making everything feel lighter and better just by being there.</p>
+                <p>We've been together for almost five months now, and while that might not seem like a lifetime to some people, to me, it feels like I've found the person I was always looking for. I love learning about you—your quirks, your laugh, the things that make you passionate, and even the comfortable silence we share.</p>
+                <p>Thank you for being my Valentine. Thank you for being patient with me, for caring for me, and for making these last five months the best ones I've had in a very long time. I am so excited for all the memories we haven't made yet.</p>
+                <p>I love you,<br>Always & Forever 💕</p>
+            </div>
+            <button class="close-btn" onclick="closeModal('modal1')">Close</button>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <h2>Our Rose Bouquet 🌹</h2>
+            <img src="Gemini_Generated_Image_w0qz7rw0qz7rw0qz-removebg-preview.png" alt="Flowers" style="width:100%; border-radius:10px; margin-bottom:12px;">
+         <p>"If I had a flower for every time you made me smile, I could walk through my garden forever."</p>
+          <p>"Life is just beautiful because you are in it."</p>
+            <button class="close-btn" onclick="closeModal('modal2')">Close</button>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <h2>Our Precious Memories 📸</h2>
+            <div class="memories-grid">
+                </div>
+            <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Click on photos/videos to view them</p>
+            <button class="close-btn" onclick="closeModal('modal3')">Close</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h1>Our Precious Memories 📸</h1>
+        <button class="btn btn-yes" onclick="goToPage(2)" style="margin-bottom: 20px;">Back</button>
+        <div class="memories-grid">
+            <img src="WhatsApp Image 2026-02-02 at 3.49.21 PM.jpeg" class="memory-item" alt="Memory 1">
+            <video src="WhatsApp Video 2026-02-02 at 3.50.19 PM.mp4" class="memory-item" controls></video>
+            <img src="WhatsApp Image 2026-02-02 at 3.50.25 PM.jpeg" class="memory-item" alt="Memory 2">
+            <video src="WhatsApp Video 2026-02-02 at 3.50.46 PM.mp4" class="memory-item" controls></video>
+            <img src="WhatsApp Image 2026-02-02 at 3.50.48 PM.jpeg" class="memory-item" alt="Memory 3">
+            <video src="WhatsApp Video 2026-02-02 at 3.51.48 PM.mp4" class="memory-item" controls></video>
+
+    <audio id="bg-music" src="WhatsApp Audio 2026-02-02 at 4.11.38 PM.mpeg" preload="auto" autoplay loop></audio>
+
+    <script>
+
+        const bgMusic = document.getElementById('bg-music');
+
+        function playMusic() {
+            if (!bgMusic) return;
+            
+            // Make sure it's not muted
+            bgMusic.muted = false;
+            bgMusic.volume = 1;
+            
+            // Set start time
+            bgMusic.currentTime = 15;
+            
+            // Play the audio
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(err => {
+                    console.log('Music play error:', err);
+                });
+            }
+        }
+
+        function pauseMusic() {
+            if (!bgMusic) return;
+            try {
+                bgMusic.pause();
+                bgMusic.currentTime = 0;
+            } catch (e) { /* ignore */ }
+        }
+
+        function goToNextPage() {
+            playMusic();
+            goToPage(2);
+        }
+
+        function goToPage(pageNum) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('screen' + pageNum).classList.add('active');
+        }
+
+        function goToMemories() {
+            goToPage(3);
+        }
+
+        // Make the "No" button run away
+        function moveButton(btn) {
+            const x = (Math.random() - 0.5) * 500;
+            const y = (Math.random() - 0.5) * 500;
+            
+            btn.style.position = 'fixed';
+            btn.style.setProperty('--tx', `${x}px`);
+            btn.style.setProperty('--ty', `${y}px`);
+            btn.style.animation = 'floatAway 0.6s ease-out forwards';
+            
+            // Reset for next interaction
+            setTimeout(() => {
+                btn.style.animation = 'none';
+                btn.style.left = '';
+                btn.style.top = '';
+                btn.style.position = '';
+            }, 600);
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
